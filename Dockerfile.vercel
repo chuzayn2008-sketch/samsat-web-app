@@ -1,0 +1,12 @@
+# PHP + FrankenPHP untuk Vercel Container Functions
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+RUN install-php-extensions pdo_mysql
+
+WORKDIR /app
+# Aplikasi disajikan langsung dari root repo (index.php + subfolder).
+COPY . /app/
+
+EXPOSE 80
+ENV PORT=80
+CMD ["frankenphp", "run", "--config", "/app/Caddyfile"]
