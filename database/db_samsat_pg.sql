@@ -257,8 +257,8 @@ CREATE TABLE penetapan_pajak (
   id_kendaraan integer NOT NULL,
   tahun_pajak smallint NOT NULL,
   tanggal_penetapan date NOT NULL,
-  status enum('Belum Lunas','Lunas') DEFAULT 'Belum Lunas'
-) ;
+  status varchar(20) DEFAULT 'Belum Lunas' CHECK (status IN ('Belum Lunas','Lunas'))
+  ) ;
 
 --
 -- Dumping data untuk tabel penetapan_pajak
@@ -393,9 +393,7 @@ ALTER TABLE denda
 -- Indeks untuk tabel detail_penetapan
 --
 ALTER TABLE detail_penetapan
-  ADD PRIMARY KEY (id_penetapan,id_jenis_pajak),
-  ,
-  ;
+  ADD PRIMARY KEY (id_penetapan,id_jenis_pajak);
 
 --
 -- Indeks untuk tabel jenis_kendaraan
@@ -416,17 +414,13 @@ ALTER TABLE kendaraan_bermotor
   ADD PRIMARY KEY (id_kendaraan),
   ADD CONSTRAINT nomor_polisi UNIQUE (nomor_polisi),
   ADD CONSTRAINT nomor_rangka UNIQUE (nomor_rangka),
-  ADD CONSTRAINT nomor_mesin UNIQUE (nomor_mesin),
-  ,
-  ;
+  ADD CONSTRAINT nomor_mesin UNIQUE (nomor_mesin);
 
 --
 -- Indeks untuk tabel pembayaran
 --
 ALTER TABLE pembayaran
-  ADD PRIMARY KEY (id_pembayaran),
-  ,
-  ;
+  ADD PRIMARY KEY (id_pembayaran);
 
 --
 -- Indeks untuk tabel penetapan_pajak
@@ -447,8 +441,7 @@ ALTER TABLE petugas_loket
 --
 ALTER TABLE tarif_pajak
   ADD PRIMARY KEY (id_tarif),
-  ADD CONSTRAINT id_jenis_kendaraan UNIQUE (id_jenis_kendaraan,id_jenis_pajak,tahun_berlaku),
-  ;
+  ADD CONSTRAINT id_jenis_kendaraan UNIQUE (id_jenis_kendaraan,id_jenis_pajak,tahun_berlaku);
 
 --
 -- Indeks untuk tabel wajib_pajak
@@ -564,10 +557,10 @@ CREATE TABLE IF NOT EXISTS users (
   username VARCHAR(50) NOT NULL UNIQUE,
   email VARCHAR(120) DEFAULT NULL,
   password VARCHAR(255) NOT NULL,
-  role ENUM('admin','petugas','masyarakat') NOT NULL,
+  role varchar(20) NOT NULL CHECK (role IN ('admin','petugas','masyarakat')),
   id_wp INT DEFAULT NULL,
   id_petugas INT DEFAULT NULL,
-  status ENUM('Aktif','Nonaktif') NOT NULL DEFAULT 'Aktif',
+  status varchar(20) NOT NULL DEFAULT 'Aktif' CHECK (status IN ('Aktif','Nonaktif')),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_users_wp FOREIGN KEY (id_wp) REFERENCES wajib_pajak(id_wp) ON DELETE SET NULL,
   CONSTRAINT fk_users_petugas FOREIGN KEY (id_petugas) REFERENCES petugas_loket(id_petugas) ON DELETE SET NULL
