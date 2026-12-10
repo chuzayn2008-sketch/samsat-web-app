@@ -7,3 +7,29 @@
 .main-area{margin-left:255px;min-height:100vh}.topbar{height:78px;background:#fff;border-bottom:1px solid #e8edf5;display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}.topbar h5{font-size:17px;font-weight:700;margin-top:3px}.user-chip{display:flex;align-items:center;gap:10px}.user-chip small{display:block;color:#718096;font-size:11px}.avatar{width:36px;height:36px;border-radius:50%;background:#e7efff;color:#1c55bd;display:grid;place-items:center;font-weight:800}.content-area{padding:27px 30px}.page-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.page-heading h4{font-size:20px;font-weight:800;margin:0;color:#f1f5f9}.page-heading p{color:#94a3b8;margin:5px 0 0}.stat-card,.panel{background:#fff;border:1px solid #e9eef6;border-radius:14px;padding:20px;box-shadow:0 4px 18px #18345a08}.stat-card{display:flex;justify-content:space-between;align-items:center;min-height:118px}.stat-card .label{color:#64748b;font-size:12px}.stat-card h3{font-size:25px;font-weight:800;margin:8px 0 0}.stat-icon{width:46px;height:46px;border-radius:13px;background:#cffafe;color:#0e7490;display:grid;place-items:center;font-size:21px}.panel-title{font-weight:700;margin-bottom:16px}.table{font-size:12px;vertical-align:middle}.table thead th{background:#f5f8fd;color:#53647d;font-weight:700;border-bottom:0;white-space:nowrap}.table td{padding:12px 10px}.form-control,.form-select{border-color:#dce4ef;padding:10px 12px;font-size:13px}.form-control:focus,.form-select:focus{border-color:#76a1ff;box-shadow:0 0 0 .2rem #2463eb18}.btn{font-size:13px;border-radius:8px}.btn-primary{background:#0e7490;border-color:#0e7490}.badge-soft{background:#cffafe;color:#0e7490;padding:6px 9px;border-radius:20px}.login-bg{min-height:100vh;background:radial-gradient(circle at 20% 20%,#22d3ee40,transparent 40%),linear-gradient(135deg,#0a1730,#153c77);display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:#fff;padding:38px;border-radius:20px;box-shadow:0 25px 70px #071b3c55}.brand-mark{margin:0 auto 18px;width:54px;height:54px;font-size:29px;background:#e9f1ff}.login-card h3{font-size:18px;line-height:1.5;color:#122b55}.login-card .form-control{padding:12px}.empty-state{padding:35px;text-align:center;color:#8492a6}
 @media(max-width:900px){.sidebar{width:75px;padding:18px 9px}.side-brand{justify-content:center;padding:0 0 25px}.side-brand span:last-child,.side-label,.sidebar>a:not(.side-brand){font-size:0}.sidebar>a:not(.side-brand){justify-content:center;padding:13px}.sidebar i{font-size:19px}.sidebar-foot{display:none}.main-area{margin-left:75px}.content-area{padding:20px}.topbar{padding:0 20px}}
 @media(max-width:560px){.topbar{height:68px}.topbar .small{display:none}.user-chip span:last-child{display:none}.content-area{padding:15px}.page-heading{align-items:flex-start;gap:10px;flex-direction:column}.login-card{padding:27px}}
+/* ==== Dark navy override (semua surface gelap) ==== */
+:root{--ink:#e6edf9;--muted:#93a7c6}
+.topbar{background:rgba(11,26,53,.9);border-bottom:1px solid #1d3a6b;backdrop-filter:blur(8px)}
+.topbar h5{color:#e2e8f0}.user-chip small{color:#9fb3d1}
+.avatar{background:#17396e;color:#7dd3fc}
+.stat-card,.panel{background:#0e2242;border:1px solid #1d3a6b;box-shadow:0 10px 30px #06122466}
+.stat-card .label{color:#9fb4d4}.stat-card h3{color:#e6edf9}
+.stat-icon{background:#17396e;color:#22d3ee}
+.panel-title{color:#dbe7f8}
+.table thead th{background:#14305e;color:#a9bde0}
+.table{color:#dbe7f8}.table td,.table th{border-color:#1c368a44}
+.table-hover tbody tr:hover{color:#eaf2ff;background:#16305c}
+.form-control,.form-select{background:#0b1c3a;border-color:#24406f;color:#e6edf9}
+.form-control::placeholder{color:#7f93b5}
+.form-control:focus,.form-select:focus{background:#0b1c3a;color:#e6edf9;border-color:#22d3ee;box-shadow:0 0 0 .2rem #22d3ee26}
+.badge-soft{background:#17396e;color:#7dd3fc}
+.btn-outline-secondary{color:#b9cbe6;border-color:#2c4d85}
+.btn-light,.btn-secondary{background:#17396e;border-color:#2c4d85;color:#dbe7f8}
+.empty-state{color:#7f93b5}
+.login-card{background:#0e2242;border:1px solid #1d3a6b}
+.login-card h3{color:#e6edf9}.login-card p{color:#93a7c6}
+.login-card .form-label{color:#b9cbe6}
+.login-card a{color:#7dd3fc}
+.modal-content{background:#0e2242;color:#e6edf9;border:1px solid #1d3a6b}
+.alert-info{background:#12305e;border-color:#2c4d85;color:#d3e3fb}
+.text-secondary,.text-muted{color:#93a7c6 !important}
