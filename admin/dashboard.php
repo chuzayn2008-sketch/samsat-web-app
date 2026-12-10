@@ -10,7 +10,7 @@ $stats=[
 $latest=$pdo->query("SELECT k.nomor_polisi,w.nama,j.nama_jenis FROM kendaraan_bermotor k JOIN wajib_pajak w ON w.id_wp=k.id_wp JOIN jenis_kendaraan j ON j.id_jenis_kendaraan=k.id_jenis_kendaraan ORDER BY k.id_kendaraan DESC LIMIT 6")->fetchAll();
 $payments=$pdo->query("SELECT b.tanggal_bayar,b.jumlah_bayar,b.metode_bayar,k.nomor_polisi,w.nama FROM pembayaran b JOIN penetapan_pajak p ON p.id_penetapan=b.id_penetapan JOIN kendaraan_bermotor k ON k.id_kendaraan=p.id_kendaraan JOIN wajib_pajak w ON w.id_wp=k.id_wp ORDER BY b.id_pembayaran DESC LIMIT 6")->fetchAll();
 $byType=$pdo->query("SELECT j.nama_jenis label,COUNT(*) total FROM kendaraan_bermotor k JOIN jenis_kendaraan j ON j.id_jenis_kendaraan=k.id_jenis_kendaraan GROUP BY j.id_jenis_kendaraan")->fetchAll();
-$byMonth=$pdo->query("SELECT DATE_FORMAT(tanggal_bayar,'%b') bulan, SUM(jumlah_bayar) total,MONTH(tanggal_bayar) no_bulan FROM pembayaran WHERE YEAR(tanggal_bayar)=YEAR(CURDATE()) GROUP BY MONTH(tanggal_bayar),DATE_FORMAT(tanggal_bayar,'%b') ORDER BY no_bulan")->fetchAll();
+$byMonth=$pdo->query("SELECT to_char(tanggal_bayar,'Mon') bulan, SUM(jumlah_bayar) total, extract(month from tanggal_bayar) no_bulan FROM pembayaran WHERE extract(year from tanggal_bayar)=extract(year from current_date) GROUP BY no_bulan, to_char(tanggal_bayar,'Mon') ORDER BY no_bulan")->fetchAll();
 $statuses=$pdo->query("SELECT status,COUNT(*) total FROM penetapan_pajak GROUP BY status")->fetchAll();
 $page_title='Dashboard';require __DIR__.'/../includes/header.php';require __DIR__.'/../includes/sidebar.php';
 ?>
