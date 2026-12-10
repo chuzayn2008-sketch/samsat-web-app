@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--navy:#102a56;--blue:#2463eb;--sky:#eaf2ff;--ink:#1e293b;--muted:#64748b}
-*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;background:#f4f7fc;color:var(--ink);font-size:14px}
+*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(160deg,#eef3fb 0%,#dbe7f7 60%,#cfdef5 100%);background-attachment:fixed;color:var(--ink);font-size:14px}
 .app-shell{min-height:100vh}.sidebar{width:255px;background:linear-gradient(180deg,#102a56,#153c77);position:fixed;inset:0 auto 0 0;padding:24px 16px;color:#fff;display:flex;flex-direction:column;z-index:10}
 .side-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:0 8px 28px}.side-brand small{display:block;color:#b8c9e7;font-size:10px;margin-top:3px}.brand-mini,.brand-mark{display:grid;place-items:center;background:#fff;color:#17418a;font-weight:800;border-radius:13px;width:42px;height:42px;font-size:23px}
 .side-label{font-size:10px;letter-spacing:1.2px;color:#8fa9d1;margin:15px 10px 8px}.sidebar>a:not(.side-brand){color:#d9e6fa;text-decoration:none;padding:11px 12px;border-radius:9px;margin:2px 0;display:flex;gap:12px;align-items:center}.sidebar>a:not(.side-brand):hover{background:#ffffff1b;color:#fff}.sidebar i{font-size:17px}.sidebar-foot{margin-top:auto;color:#8fa9d1;font-size:10px;padding:15px 8px}
