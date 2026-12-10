@@ -21,20 +21,20 @@ function options_for($field,$pdo){
  return [];
 }
 $edit=null;
-if(isset($_GET['edit'])){$s=$pdo->prepare("SELECT * FROM `$table` WHERE `$pk`=?");$s->execute([(int)$_GET['edit']]);$edit=$s->fetch();}
-if(isset($_GET['delete']) && $isAdmin){try{$s=$pdo->prepare("DELETE FROM `$table` WHERE `$pk`=?");$s->execute([(int)$_GET['delete']]);flash('Data berhasil dihapus.');}catch(Throwable $e){flash('Data tidak dapat dihapus karena masih memiliki relasi.','error');}go("data.php?m=$m");}
+if(isset($_GET['edit'])){$s=$pdo->prepare("SELECT * FROM $table WHERE $pk=?");$s->execute([(int)$_GET['edit']]);$edit=$s->fetch();}
+if(isset($_GET['delete']) && $isAdmin){try{$s=$pdo->prepare("DELETE FROM $table WHERE $pk=?");$s->execute([(int)$_GET['delete']]);flash('Data berhasil dihapus.');}catch(Throwable $e){flash('Data tidak dapat dihapus karena masih memiliki relasi.','error');}go("data.php?m=$m");}
 if($_SERVER['REQUEST_METHOD']==='POST'){
  $id=(int)($_POST['_id']??0);$vals=[];
  foreach($c['fields'] as $f=>$label){$v=trim($_POST[$f]??'');if($v==='')$v=null;$vals[$f]=$v;}
  try{
-  if($id){$sets=implode(',',array_map(fn($f)=>"`$f`=?",array_keys($vals)));$vals[]=$id;$q=$pdo->prepare("UPDATE `$table` SET $sets WHERE `$pk`=?");$q->execute(array_values($vals));}
-  else{$cols=implode(',',array_map(fn($f)=>"`$f`",array_keys($vals)));$marks=implode(',',array_fill(0,count($vals),'?'));$q=$pdo->prepare("INSERT INTO `$table` ($cols) VALUES ($marks)");$q->execute(array_values($vals));}
+  if($id){$sets=implode(',',array_map(fn($f)=>"$f=?",array_keys($vals)));$vals[]=$id;$q=$pdo->prepare("UPDATE $table SET $sets WHERE $pk=?");$q->execute(array_values($vals));}
+  else{$cols=implode(',',array_map(fn($f)=>"$f",array_keys($vals)));$marks=implode(',',array_fill(0,count($vals),'?'));$q=$pdo->prepare("INSERT INTO $table ($cols) VALUES ($marks)");$q->execute(array_values($vals));}
   flash('Data berhasil disimpan.');go("data.php?m=$m");
  }catch(Throwable $e){$error='Gagal menyimpan: '.$e->getMessage();}
 }
 $search=trim($_GET['q']??'');$where='';$params=[];
-if($search!==''){$where=' WHERE '.implode(' OR ',array_map(fn($f)=>"`$f` LIKE ?", $c['search']));foreach($c['search'] as $f)$params[]="%$search%";}
-$q=$pdo->prepare("SELECT * FROM `$table` $where ORDER BY `$pk` DESC LIMIT 250");$q->execute($params);$rows=$q->fetchAll();
+if($search!==''){$where=' WHERE '.implode(' OR ',array_map(fn($f)=>"$f LIKE ?", $c['search']));foreach($c['search'] as $f)$params[]="%$search%";}
+$q=$pdo->prepare("SELECT * FROM $table $where ORDER BY $pk DESC LIMIT 250");$q->execute($params);$rows=$q->fetchAll();
 $page_title=$c['title'];require __DIR__.'/../includes/header.php';require __DIR__.'/../includes/sidebar.php';
 ?>
 <div class="page-heading"><div><h4><?=$c['title']?></h4><p>Kelola dan perbarui informasi secara terintegrasi.</p></div></div>

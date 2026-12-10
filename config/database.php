@@ -8,8 +8,16 @@ $db   = getenv('DB_NAME') ?: 'samsat_db';
 $user = getenv('DB_USER') ?: 'root';
 $pass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
 $port = getenv('DB_PORT') ?: '3306';
-$charset = 'utf8mb4';
-$dsn = "mysql:host={$host};port={$port};dbname={$db};charset={$charset}";
+// DB_ENGINE: 'mysql' (default, XAMPP lokal) atau 'pgsql' (Supabase/Vercel).
+$engine = getenv('DB_ENGINE') ?: 'mysql';
+if ($engine === 'pgsql') {
+    // Supabase pooler butuh SSL. User format: postgres.<project-ref>.
+    $sslmode = getenv('DB_SSLMODE') ?: 'require';
+    $dsn = "pgsql:host={$host};port={$port};dbname={$db};sslmode={$sslmode}";
+} else {
+    $charset = 'utf8mb4';
+    $dsn = "mysql:host={$host};port={$port};dbname={$db};charset={$charset}";
+}
 $options = [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
