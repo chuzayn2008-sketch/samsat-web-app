@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__.'/../config/app.php';
-if (current_user()) { header('Location: ../index.php'); exit; }
+if (current_user() && current_user()['username'] !== 'tamu') { header('Location: ../index.php'); exit; }
 $error = '';
 if ($_SERVER['REQUEST_METHOD']==='POST') {
     $username = trim($_POST['username'] ?? '');
