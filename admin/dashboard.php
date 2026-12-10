@@ -1,12 +1,20 @@
 <?php
 require_once __DIR__.'/../config/app.php';require_roles(['admin','petugas']);
+// 6 stat dalam 1 query (hemat 5 roundtrip ke DB jauh)
+$agg=$pdo->query("SELECT 'kendaraan' k,COUNT(*) v FROM kendaraan_bermotor
+UNION ALL SELECT 'pemilik',COUNT(*) FROM wajib_pajak
+UNION ALL SELECT 'roda2',COUNT(*) FROM kendaraan_bermotor WHERE id_jenis_kendaraan=1
+UNION ALL SELECT 'roda4',COUNT(*) FROM kendaraan_bermotor WHERE id_jenis_kendaraan=2
+UNION ALL SELECT 'transaksi',COUNT(*) FROM pembayaran
+UNION ALL SELECT 'pendapatan',COALESCE(SUM(jumlah_bayar),0) FROM pembayaran")->fetchAll();
+$a=array_column($agg,'v','k');
 $stats=[
-['Total Kendaraan',$pdo->query("SELECT COUNT(*) FROM kendaraan_bermotor")->fetchColumn(),'bi-car-front'],
-['Total Pemilik',$pdo->query("SELECT COUNT(*) FROM wajib_pajak")->fetchColumn(),'bi-people'],
-['Kendaraan Roda 2',$pdo->query("SELECT COUNT(*) FROM kendaraan_bermotor WHERE id_jenis_kendaraan=1")->fetchColumn(),'bi-bicycle'],
-['Kendaraan Roda 4',$pdo->query("SELECT COUNT(*) FROM kendaraan_bermotor WHERE id_jenis_kendaraan=2")->fetchColumn(),'bi-car-front-fill'],
-['Transaksi Pembayaran',$pdo->query("SELECT COUNT(*) FROM pembayaran")->fetchColumn(),'bi-credit-card'],
-['Pendapatan Pajak',$pdo->query("SELECT COALESCE(SUM(jumlah_bayar),0) FROM pembayaran")->fetchColumn(),'bi-cash-stack']];
+['Total Kendaraan',$a['kendaraan'],'bi-car-front'],
+['Total Pemilik',$a['pemilik'],'bi-people'],
+['Kendaraan Roda 2',$a['roda2'],'bi-bicycle'],
+['Kendaraan Roda 4',$a['roda4'],'bi-car-front-fill'],
+['Transaksi Pembayaran',$a['transaksi'],'bi-credit-card'],
+['Pendapatan Pajak',$a['pendapatan'],'bi-cash-stack']];
 $latest=$pdo->query("SELECT k.nomor_polisi,w.nama,j.nama_jenis FROM kendaraan_bermotor k JOIN wajib_pajak w ON w.id_wp=k.id_wp JOIN jenis_kendaraan j ON j.id_jenis_kendaraan=k.id_jenis_kendaraan ORDER BY k.id_kendaraan DESC LIMIT 6")->fetchAll();
 $payments=$pdo->query("SELECT b.tanggal_bayar,b.jumlah_bayar,b.metode_bayar,k.nomor_polisi,w.nama FROM pembayaran b JOIN penetapan_pajak p ON p.id_penetapan=b.id_penetapan JOIN kendaraan_bermotor k ON k.id_kendaraan=p.id_kendaraan JOIN wajib_pajak w ON w.id_wp=k.id_wp ORDER BY b.id_pembayaran DESC LIMIT 6")->fetchAll();
 $byType=$pdo->query("SELECT j.nama_jenis label,COUNT(*) total FROM kendaraan_bermotor k JOIN jenis_kendaraan j ON j.id_jenis_kendaraan=k.id_jenis_kendaraan GROUP BY j.id_jenis_kendaraan")->fetchAll();

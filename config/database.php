@@ -22,6 +22,8 @@ $options = [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     PDO::ATTR_EMULATE_PREPARES => false,
+    // ponytail: persistent = worker FrankenPHP pakai ulang koneksi (hemat ~480ms/hit di server jauh). Kalau muncul bug transaksi nyangkut antar request, pakai PDO pool per request dan cache angka stats Redis nanti.
+    PDO::ATTR_PERSISTENT => true,
 ];
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
