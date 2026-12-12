@@ -33,3 +33,24 @@
 .modal-content{background:#0e2242;color:#e6edf9;border:1px solid #1d3a6b}
 .alert-info{background:#12305e;border-color:#2c4d85;color:#d3e3fb}
 .text-secondary,.text-muted{color:#93a7c6 !important}
+/* ==== Animated aurora background (CSS only, no assets) ==== */
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+background:
+ radial-gradient(38rem 38rem at 14% 22%, rgba(34,211,238,.16), transparent 62%),
+ radial-gradient(34rem 34rem at 86% 28%, rgba(99,102,241,.18), transparent 62%),
+ radial-gradient(44rem 44rem at 52% 92%, rgba(14,116,144,.14), transparent 62%),
+ radial-gradient(28rem 28rem at 78% 78%, rgba(56,189,248,.10), transparent 60%);
+animation:auroraDrift 28s ease-in-out infinite alternate}
+@keyframes auroraDrift{
+ 0%{transform:translate3d(0,0,0) scale(1)}
+ 50%{transform:translate3d(1.5%,-2.5%,0) scale(1.06)}
+ 100%{transform:translate3d(-2%,2%,0) scale(1.1)}}
+.login-bg::before{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;
+background:
+ radial-gradient(32rem 32rem at 18% 26%, rgba(34,211,238,.22), transparent 60%),
+ radial-gradient(30rem 30rem at 82% 70%, rgba(99,102,241,.20), transparent 60%);
+animation:auroraDrift 22s ease-in-out infinite alternate}
+.login-bg>*{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){
+ body::before,.login-bg::before{animation:none}
+}
